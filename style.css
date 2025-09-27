@@ -1,0 +1,126 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Body and container */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #a3b1ef, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    user-select: none;
+    padding: 20px;
+  }
+  
+  .container {
+    background: #1f1f2e;
+    border-radius: 25px;
+    padding: 50px 60px;
+    width: 600px;
+    max-width: 90vw;
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.8),
+      inset 0 0 25px rgba(255, 255, 255, 0.05);
+    text-align: center;
+  }
+  
+  /* Title */
+  h1 {
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    color: #f0c040;
+    /* text-shadow:
+      0 0 10px #f0c040,
+      0 0 20px #f0c040; */
+    margin-bottom: 15px;
+  }
+  
+  /* Score */
+  #score-display {
+    font-size: 1.6rem;
+    margin-bottom: 40px;
+    font-weight: 600;
+    color: #ddd;
+    letter-spacing: 1px;
+  }
+  
+  /* Game container grid */
+  #game-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 30px;
+  }
+  
+  /* Color boxes */
+  .color-box {
+    position: relative;
+    width: 120px;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    background-color: #22223b;
+    box-shadow:
+      0 6px 15px rgba(0, 0, 0, 0.7),
+      inset 0 0 12px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      filter 0.3s ease;
+    will-change: transform;
+    outline: none;
+  }
+  
+  /* Color applied dynamically with JS */
+  
+  /* Hover effect */
+  .color-box:hover,
+  .color-box:focus {
+    transform: translateY(-10px) scale(1.12);
+    box-shadow:
+      0 15px 30px rgba(0, 0, 0, 0.9),
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+    filter: brightness(1.2);
+    border: 3px solid #f0c040;
+  }
+  
+  /* Active effect on click */
+  .color-box:active {
+    transform: translateY(-5px) scale(1.05);
+    filter: brightness(1.4);
+  }
+  
+  /* Focus ring for keyboard navigation */
+  .color-box:focus-visible {
+    border: 3px solid #f0c040;
+    box-shadow: 0 0 10px #f0c040;
+  }
+  p{
+    margin-top: 15px;
+    font-size: 1.5em;
+    color: #ccc;
+  }
+  /* Responsive */
+  @media (max-width: 500px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+    #score-display {
+      font-size: 1.3rem;
+    }
+    #game-container {
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    }
+    .color-box {
+      width: 90px;
+      border-radius: 16px;
+    }
+  }
+  
